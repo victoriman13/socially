@@ -5,6 +5,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import NavBar from "@/components/NavBar";
 import Sidebar from "@/components/Sidebar";
+import { IdleLogoutProvider } from "@/components/IdleLogoutProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
           <ClerkProvider>
+            <IdleLogoutProvider>
             <ThemeProvider
               attribute="class"
               defaultTheme="system"
@@ -40,16 +42,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <NavBar />
                 <main className="py-8">
                   <div className="w-full px-4">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 ">
-                      <div className="hidden lg:block lg:col-span-3  border-1">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                      <div className="hidden lg:block lg:col-span-3">
                         <Sidebar />
                       </div>
-                      <div className="lg:col-span-9 border-1">{children}</div>
+                      <div className="lg:col-span-9">{children}</div>
                     </div>
                   </div>
                 </main>
               </div>
             </ThemeProvider>
+            </IdleLogoutProvider>
           </ClerkProvider>
       </body>
     </html>
